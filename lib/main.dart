@@ -54,7 +54,7 @@ class _CounterPageState extends State<CounterPage> {
             BlocBuilder<CounterBloc, CounterState>(
               builder: (context, state) {
                 return Text(
-                  "Counter Value => $state.counter",
+                  "Counter Value => ${state.counter}",
                   style: Theme.of(context).textTheme.headlineSmall,
                 );
               },
