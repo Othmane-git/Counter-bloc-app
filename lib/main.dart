@@ -1,3 +1,4 @@
+import 'package:bloc_app/bloc/counter.bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -10,7 +11,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(providers: providers, child: child);
+    return MultiBlocProvider(
+      providers: [BlocProvider(create: (contex) => CounterBloc())],
+      child: RootView(),
+    );
   }
 }
 
@@ -46,25 +50,35 @@ class _CounterPageState extends State<CounterPage> {
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [Text("Hello world $counter",style: Theme.of(context).textTheme.headlineSmall,)],
+          children: [
+            BlocBuilder<CounterBloc, CounterState>(
+              builder: (context, state) {
+                return Text(
+                  "Counter Value => $state.counter",
+                  style: Theme.of(context).textTheme.headlineSmall,
+                );
+              },
+            ),
+          ],
         ),
       ),
 
       floatingActionButton: Row(
-
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
-          FloatingActionButton(onPressed: () {
-            setState(() {
-              --counter;
-            });
-          }, child: Icon(Icons.remove)),
+          FloatingActionButton(
+            onPressed: () {
+              context.read<CounterBloc>().add(DecrementCounterEvent());
+            },
+            child: Icon(Icons.remove),
+          ),
           SizedBox(width: 20),
-          FloatingActionButton(onPressed: () {
-            setState(() {
-              ++counter;
-            });
-          }, child: Icon(Icons.add)),
+          FloatingActionButton(
+            onPressed: () {
+              context.read<CounterBloc>().add(IncrementCounterEvent());
+            },
+            child: Icon(Icons.add),
+          ),
         ],
       ),
     );
