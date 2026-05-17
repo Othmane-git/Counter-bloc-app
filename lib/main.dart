@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 void main() {
   runApp(MyApp());
@@ -9,7 +10,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RootView();
+    return MultiBlocProvider(providers: providers, child: child);
   }
 }
 
@@ -54,11 +55,15 @@ class _CounterPageState extends State<CounterPage> {
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           FloatingActionButton(onPressed: () {
-            --counter;
+            setState(() {
+              --counter;
+            });
           }, child: Icon(Icons.remove)),
           SizedBox(width: 20),
           FloatingActionButton(onPressed: () {
-            ++counter;
+            setState(() {
+              ++counter;
+            });
           }, child: Icon(Icons.add)),
         ],
       ),
