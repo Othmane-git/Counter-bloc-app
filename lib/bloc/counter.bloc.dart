@@ -10,8 +10,6 @@ class CounterState {
   final int counter;
 
   CounterState(this.counter);
-
-
 }
 
 class InitState extends CounterState {
